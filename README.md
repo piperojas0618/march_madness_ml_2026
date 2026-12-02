@@ -43,11 +43,9 @@ This pipeline is byte-for-byte identical between `third_notebook.ipynb` and `fif
 
 ## `fifth_notebook.ipynb` (comparison)
 
-Same feature pipeline, but rebuilt to test whether the model generalizes
-forward in time rather than just across a random shuffle:
+Same feature pipeline, but rebuilt to test whether the model generalizes forward in time rather than just across a random shuffle:
 
-- **Validation:** **walk-forward temporal CV** — for each season *T* (after a
-  7-season warmup), train on all seasons `< T` and validate only on season `T`. This mirrors the real task (predicting a tournament you've never seen) and removes the temporal leakage a random shuffle allows (e.g. training on 2024 games to predict a 2010 game).
+- **Validation:** **walk-forward temporal CV** — for each season *T* (after a 7-season warmup), train on all seasons `< T` and validate only on season `T`. This mirrors the real task (predicting a tournament you've never seen) and removes the temporal leakage a random shuffle allows (e.g. training on 2024 games to predict a 2010 game).
 - **Models:** LightGBM, Random Forest, XGBoost
 - **Ensemble:** inverse-Brier-weighted blend of LightGBM + XGBoost only.
 
@@ -63,7 +61,6 @@ forward in time rather than just across a random shuffle:
 | Best single model               | LightGBM 0.1331           |         | XGBoost 0.1024   |                  |
 | Best subset (exhaustive search) | LGB+XGB =**0.1330** |         | —               |                  |
 
-
 ## Third vs. Fifth — What changed and why it matters
 
 |                       | Third notebook              | Fifth notebook                              |
@@ -78,7 +75,7 @@ The LSTM was dropped in the fifth notebook since the extra model complexity didn
 
 ## Real competition results
 
-| Notebook |  Public LB     | Private LB |
-| -------- | ------------- | ---------- |
+| Notebook | Public LB | Private LB |
+| -------- | --------- | ---------- |
 | Third    | 0.1282366 | 0.1282366  |
 | Fifth    | 0.1557480 | 0.1557480  |
